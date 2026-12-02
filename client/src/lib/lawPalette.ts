@@ -36,6 +36,7 @@ export type LawFamily =
   | 'china'
   | 'india'
   | 'vietnam'
+  | 'other'
   | 'no-national-law'
   | 'unresearched';
 
@@ -110,6 +111,18 @@ export const LAW_FAMILIES: LawFamilyStyle[] = [
     height: 230000,
   },
   {
+    // Not one instrument: every binding national AI law without a family of
+    // its own above. Shares one ink so the palette stays separable as the
+    // register grows; the instrument is always named in words.
+    id: 'other',
+    label: 'Other national AI law',
+    color: INK.other.color,
+    edge: INK.other.edge,
+    fillOpacity: 0.95,
+    height: 230000,
+    note: 'Each a separate statute. Hover or open a country to see which.',
+  },
+  {
     id: 'no-national-law',
     label: 'No binding national AI law',
     color: PAPER,
@@ -138,19 +151,22 @@ const BY_SLUG = new Map(
 
 export const lawFamilyById = (id: LawFamily) => BY_ID.get(id) as LawFamilyStyle;
 
-/** The families that represent an actual binding instrument. */
+/** The families that represent one named binding instrument. */
 export const BINDING_FAMILIES = LAW_FAMILIES.filter((f) => f.frameworkSlug);
+
+/** Every family a binding country can be drawn in: the named ones plus 'other'. */
+export const BINDING_INKS = LAW_FAMILIES.filter((f) => f.frameworkSlug || f.id === 'other');
 
 /**
  * Resolve a country's family from what the register verified about it.
- * A binding country whose instrument has no colour yet falls back to the EU
- * teal rather than vanishing — visible and wrong beats invisible and wrong.
+ * A binding country whose instrument has no family of its own is drawn in the
+ * shared 'other' ink, never in another instrument's colour.
  */
 export function resolveLawFamily(
   status: 'binding' | 'none' | 'unknown',
   frameworkSlug?: string,
 ): LawFamily {
-  if (status === 'binding') return (frameworkSlug ? BY_SLUG.get(frameworkSlug)?.id : undefined) ?? 'eu';
+  if (status === 'binding') return (frameworkSlug ? BY_SLUG.get(frameworkSlug)?.id : undefined) ?? 'other';
   if (status === 'none') return 'no-national-law';
   return 'unresearched';
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FRAMEWORKS, COUNTRY_AI_LAWS } from '@/data/governance';
 import {
   BINDING_FAMILIES,
+  BINDING_INKS,
   LAND_PAPER,
   LAW_FAMILIES,
   familyMatch,
@@ -31,16 +32,18 @@ describe('law family palette', () => {
     }
   });
 
-  it('covers every instrument the country register actually cites', () => {
-    // If a country is bound by an instrument with no family, it silently falls
-    // back to EU teal and the map quietly lies about which law binds it.
-    const cited = new Set(
-      COUNTRY_AI_LAWS.filter((c) => c.status === 'binding' && c.frameworkSlug).map(
-        (c) => c.frameworkSlug as string,
-      ),
-    );
-    const coloured = new Set(BINDING_FAMILIES.map((f) => f.frameworkSlug as string));
-    for (const slug of cited) expect(coloured.has(slug), `no colour for ${slug}`).toBe(true);
+  it('never draws a country in another instrument\'s colour', () => {
+    // A binding country either has its own family or the shared 'other' ink.
+    // It must never borrow a named family (the old fallback painted it EU blue,
+    // so the map quietly lied about which law binds it).
+    const slugs = new Set(FRAMEWORKS.map((f) => f.slug));
+    for (const c of COUNTRY_AI_LAWS.filter((c) => c.status === 'binding')) {
+      expect(c.frameworkSlug, `${c.name} has no instrument`).toBeTruthy();
+      expect(slugs.has(c.frameworkSlug as string), `${c.name} -> ${c.frameworkSlug}`).toBe(true);
+      const fam = lawFamilyById(resolveLawFamily('binding', c.frameworkSlug));
+      expect(fam.frameworkSlug === c.frameworkSlug || fam.id === 'other', c.name).toBe(true);
+    }
+    expect(resolveLawFamily('binding', 'not-a-real-slug')).toBe('other');
   });
 
   it('resolves each country to the family of the law that binds it', () => {
@@ -71,7 +74,7 @@ describe('law family palette', () => {
     // the pair that disappears. The five instrument colours were chosen by
     // search to sit on a luminance ramp; this holds that floor so a later
     // "nicer" colour cannot quietly collapse two instruments into one tone.
-    const colors = BINDING_FAMILIES.map((f) => f.color);
+    const colors = BINDING_INKS.map((f) => f.color);
     expect(new Set(colors).size).toBe(colors.length);
     for (let i = 0; i < colors.length; i++) {
       for (let j = i + 1; j < colors.length; j++) {
@@ -94,7 +97,7 @@ describe('law family palette', () => {
   it('keeps every instrument legible on the land paper it is printed on', () => {
     // The map and the legend both show ink on LAND_PAPER, so that is the
     // background that matters.
-    for (const f of BINDING_FAMILIES) {
+    for (const f of BINDING_INKS) {
       expect(contrast(f.color, LAND_PAPER), f.id).toBeGreaterThan(1.8);
     }
   });

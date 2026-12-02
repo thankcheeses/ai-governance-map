@@ -42,6 +42,13 @@ export const INK = {
   china: { color: '#F68F5F', edge: '#FFB38D' },
   korea: { color: '#C8AEFF', edge: '#E3CFFF' },
   india: { color: '#B9E67E', edge: '#D9FDAC' },
+  /**
+   * Every other national AI statute. One shared ink, below the EU blue on the
+   * lightness ramp (it cannot fit between the five above), so a newly
+   * researched country lights up without the palette growing a hue per law.
+   * The tooltip, panel and legend name the instrument in words.
+   */
+  other: { color: '#1A7A72', edge: '#3FB8AF' },
   /** US state statutes: sub-national, so its own gold, on its own row. */
   state: { color: '#F0C551', edge: '#FFE48E' },
 } as const;
