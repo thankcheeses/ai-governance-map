@@ -33,6 +33,7 @@ export default function CountryTooltip({
     : law.status === 'binding'
       ? framework?.name ?? 'Binding national AI law'
       : 'No binding national AI law';
+  const supplement = law?.supplementSlug ? FRAMEWORKS.find((f) => f.slug === law.supplementSlug) : undefined;
 
   const def = metricById(metric);
   const value = metric === 'law' ? null : describeMetric(metric, hover.country);
@@ -52,6 +53,9 @@ export default function CountryTooltip({
     >
       <p className="text-sm font-semibold text-white leading-tight">{hover.country}</p>
       <p className="mt-0.5 text-[0.72rem] text-white/70 leading-snug">{status}</p>
+      {supplement ? (
+        <p className="mt-0.5 text-[0.68rem] text-white/55 leading-snug">+ {supplement.name}</p>
+      ) : null}
       {value ? (
         <div className="mt-2 flex items-center gap-2 border-t border-white/10 pt-2">
           {bin ? (

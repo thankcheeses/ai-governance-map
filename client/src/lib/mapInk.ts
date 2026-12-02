@@ -12,10 +12,11 @@
 //    anything. `PAPER` is a country that was checked and has no binding
 //    national law: one more step up, visibly "looked at", still unlit. Every
 //    metric's "none" bin is that same tone.
-//  - **Inks.** Each instrument is a light. All six (five national laws plus US
-//    state law) share one OKLCH chroma (0.14) and sit on one lightness ramp
+//  - **Inks.** Each instrument is a light. The five named national laws and
+//    US state law share one OKLCH chroma (0.14) and sit on one lightness ramp
 //    from L 0.60 to L 0.87, so none shouts over another and they still
-//    separate in greyscale. Edges are the same hue, lighter, for the keyline.
+//    separate in greyscale. Every other national AI law shares one darker teal
+//    below that ramp. Edges are the same hue, lighter, for the keyline.
 //  - **Ramps.** The two metric ramps are interpolated in OKLab from `PAPER` to
 //    an ink already on the map: cool ramps end in the EU blue, the deadline
 //    ramp ends in the coral. "More" and "sooner" read brighter.
@@ -42,6 +43,13 @@ export const INK = {
   china: { color: '#F68F5F', edge: '#FFB38D' },
   korea: { color: '#C8AEFF', edge: '#E3CFFF' },
   india: { color: '#B9E67E', edge: '#D9FDAC' },
+  /**
+   * Every other national AI statute. One shared ink, below the EU blue on the
+   * lightness ramp (it cannot fit between the five above), so a newly
+   * researched country lights up without the palette growing a hue per law.
+   * The tooltip, panel and legend name the instrument in words.
+   */
+  other: { color: '#1A7A72', edge: '#3FB8AF' },
   /** US state statutes: sub-national, so its own gold, on its own row. */
   state: { color: '#F0C551', edge: '#FFE48E' },
 } as const;

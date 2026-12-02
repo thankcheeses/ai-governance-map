@@ -53,6 +53,13 @@ describe('country metrics are derived from the register, not invented', () => {
     expect(metricValue('evidence', 'South Korea', TODAY)).toBe(1); // rests on an unofficial translation
     expect(describeMetric('evidence', 'South Korea', TODAY).display).toBe('Secondary report');
   });
+
+  it('counts the citation behind a "none" finding as evidence', () => {
+    // Chile's status rests on the Senate's own bill tracker.
+    expect(describeMetric('evidence', 'Chile', TODAY).display).toBe('Primary text');
+    // A row with no citation still says so.
+    expect(describeMetric('evidence', 'Singapore', TODAY).display).toBe('No citation on file yet');
+  });
 });
 
 describe('bins and paint', () => {

@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### Researched: 49 more countries and 18 more state laws
+- The register now records 85 countries (it had 36): 33 with a binding national AI law and 52 checked with none. Every new row cites the document it rests on, with the date it was checked. Most "none" rows rest on law-firm or news reporting, and their notes say so.
+- Three new binding national laws: Kazakhstan (Law No. 230-VIII ZRK, in force 18 January 2026), Peru (Supreme Decree 115-2025-PCM under Law 31814, in force 22 January 2026, with high-risk duties phased in by sector from September 2026) and El Salvador (Legislative Decree 234, in force 11 March 2025). The notes say that Peru's regulation creates no sanctions of its own and that El Salvador's main duty is disclosure.
+- Countries the research could not settle are left as "not yet researched" rather than guessed: Uzbekistan, Kyrgyzstan, Russia, Iran, Armenia, Israel, Georgia, Moldova, Montenegro, Jordan, Kuwait, Myanmar, Bolivia, Venezuela, Guatemala, Honduras, Cuba, Ghana, Ethiopia, Tunisia, Algeria, Senegal, Uganda and Zambia.
+- Watch list, because a vote or signature could change the answer soon: Panama (AI bill passed, partly vetoed), Bolivia (passed the Senate), Serbia (adoption targeted for December 2026), Indonesia (two presidential regulations awaiting signature), and bills expected in 2027 in Australia, Malaysia, Norway and Switzerland.
+- Five EU member states' own laws on top of the EU AI Act are shown in the country panel as "National law on top": Italy (Law 132/2025), Germany (KI-MIG), Ireland (Act No. 31 of 2026), Poland (Act on AI Systems) and Finland (Act 1377/2025). They do not change the map colour.
+- Eleven US states now show a binding AI statute: Connecticut, Georgia, Hawaii, Idaho, Iowa, Maine, Maryland, Nevada, Oregon, Rhode Island and Washington, most of them companion-chatbot laws. California, Colorado, Illinois, New York and Utah gain further statutes, among them New York's RAISE Act and Illinois's AI Safety Measures Act for frontier models. That is 18 binding states, 45 binding laws in all, 105 obligations (101 cited) and 22 timeline events (all cited).
+- The United States stays "no binding national AI law": the federal TAKE IT DOWN Act covers authentic as well as AI-made images, and nothing federal preempts state AI law.
+
+### Map and search
+- Every binding national law without its own colour now shares one dark teal, "Other national AI law", and the legend names the countries. Before, such a country would have been painted EU blue.
+- The legend shows how many countries each swatch covers.
+- The country panel shows the source behind a "none" finding, and the Evidence measure counts it. Chile, for example, now reads "Primary text" instead of "No citation on file yet".
+- Search works from the keyboard: arrow keys move through results, Enter opens one, Escape clears. Each result says whether it is a country, a US state or an institution, and names the law that binds it. A search with no match says that unlisted means not yet researched.
+- The test of the 2 December 2026 marking grace no longer breaks on that date: it pins the clock either side of it.
+- The open-ocean card's counts of frameworks, controls and obligations are now computed from the data; they had stayed at 31 frameworks and 75 obligations.
+
 ### Who it is for, and what the count rests on
 - The first screen now has one sentence under the views bar saying who the map is for and what it covers: "18 binding laws and 13 non-binding frameworks", counted from each entry's declared type. The count links to a new list at the end of the Frameworks view.
 - That list shows all 31 frameworks with the documents the register cites for each and the tier of each document, generated from the obligation rows (and, for the joint key practices, from their own source). The ISO/IEC 42001 entry reads "No source recorded".

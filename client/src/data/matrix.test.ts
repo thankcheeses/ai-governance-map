@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   CONTROLS,
   FRAMEWORKS,
@@ -147,7 +147,13 @@ describe('obligation status', () => {
     const marking = OBLIGATIONS.find((o) => o.id === 'obl-art50-mark');
     expect(marking?.effective).toBe('2026-12-02');
     // The grace must not be generalised: the general duty is already in force.
+    // Pinned to the day before, so the test does not change meaning on the date.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
     expect(obligationStatus(marking!)).toBe('Applies later');
+    vi.setSystemTime(new Date('2026-12-03T12:00:00Z'));
+    expect(obligationStatus(marking!)).toBe('In force');
+    vi.useRealTimers();
     expect(marking?.summary).toMatch(/already on the market before that date/i);
   });
 

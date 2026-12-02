@@ -636,7 +636,10 @@ export default function MapWorkspace() {
         kind: 'country' as const,
         id: c.name,
         label: c.name,
-        sub: c.status === 'binding' ? 'Binding AI law' : 'No binding AI law',
+        sub:
+          c.status === 'binding'
+            ? FRAMEWORKS.find((f) => f.slug === c.frameworkSlug)?.name ?? 'Binding AI law'
+            : 'Checked · no binding national AI law',
       }));
     const states = STATE_AI_LAWS.filter((st) => st.name.toLowerCase().includes(q) || st.postalCode.toLowerCase() === q)
       .slice(0, 5)
@@ -648,6 +651,9 @@ export default function MapWorkspace() {
       }));
     return [...places, ...states, ...countries];
   }, [query]);
+  // Keyboard position in the result list: arrows move it, Enter opens it.
+  const [activeResult, setActiveResult] = useState(0);
+  useEffect(() => setActiveResult(0), [query]);
 
   const openResult = (r: { kind: 'country' | 'state' | 'place'; id: string }) => {
     setSelection({ kind: r.kind, id: r.id } as Selection);
@@ -782,25 +788,67 @@ export default function MapWorkspace() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setQuery('');
+                if (!results.length) return;
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  const step = e.key === 'ArrowDown' ? 1 : -1;
+                  setActiveResult((i) => (i + step + results.length) % results.length);
+                }
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  openResult(results[Math.min(activeResult, results.length - 1)]);
+                }
+              }}
               placeholder="Search a jurisdiction or institution"
               aria-label="Search a jurisdiction or institution"
+              role="combobox"
+              aria-expanded={results.length > 0}
+              aria-controls="jurisdiction-results"
+              aria-autocomplete="list"
+              aria-activedescendant={results.length ? `jurisdiction-result-${activeResult}` : undefined}
               className="w-full bg-white/5 border border-white/15 rounded-md pl-7 pr-2 py-1 text-xs text-white placeholder:text-white/70 focus:outline-none focus:border-white/40 focus-visible:ring-2 focus-visible:ring-white/70"
             />
             {results.length > 0 && (
-              <ul className="absolute top-full left-0 right-0 mt-1 bg-[#0b1220] border border-white/15 rounded-md overflow-hidden z-40">
-                {results.map((r) => (
-                  <li key={`${r.kind}-${r.id}`}>
-                    <button
-                      type="button"
-                      onClick={() => openResult(r)}
-                      className="w-full text-left px-2.5 py-1.5 hover:bg-white/10"
-                    >
+              <ul
+                id="jurisdiction-results"
+                role="listbox"
+                aria-label="Matching jurisdictions and institutions"
+                className="absolute top-full left-0 right-0 mt-1 bg-[#0b1220] border border-white/15 rounded-lg overflow-hidden z-40 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+              >
+                {results.map((r, i) => (
+                  <li
+                    key={`${r.kind}-${r.id}`}
+                    id={`jurisdiction-result-${i}`}
+                    role="option"
+                    aria-selected={i === activeResult}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onMouseEnter={() => setActiveResult(i)}
+                    onClick={() => openResult(r)}
+                    className={`flex cursor-pointer items-baseline gap-2 px-2.5 py-1.5 ${
+                      i === activeResult ? 'bg-white/10' : ''
+                    }`}
+                  >
+                    <span className="min-w-0 flex-1">
                       <span className="block text-xs text-white">{r.label}</span>
-                      <span className="block text-[0.75rem] text-white/70">{r.sub}</span>
-                    </button>
+                      <span className="block truncate text-[0.72rem] text-white/70">{r.sub}</span>
+                    </span>
+                    <span className="flex-shrink-0 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-white/45">
+                      {r.kind === 'place' ? 'Institution' : r.kind === 'state' ? 'US state' : 'Country'}
+                    </span>
                   </li>
                 ))}
               </ul>
+            )}
+            {query.trim().length >= 2 && results.length === 0 && (
+              <p
+                role="status"
+                className="absolute top-full left-0 right-0 mt-1 bg-[#0b1220] border border-white/15 rounded-lg px-2.5 py-2 text-[0.72rem] leading-snug text-white/70 z-40"
+              >
+                Nothing in the register matches “{query.trim()}”. Unlisted means not yet researched,
+                not that no law exists.
+              </p>
             )}
           </div>
 
