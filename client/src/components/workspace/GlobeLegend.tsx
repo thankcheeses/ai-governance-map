@@ -1,4 +1,17 @@
-import { LAND_PAPER, LAW_FAMILIES } from '@/lib/lawPalette';
+import { LAND_PAPER, LAW_FAMILIES, resolveLawFamily } from '@/lib/lawPalette';
+import { COUNTRY_AI_LAWS } from '@/data/governance';
+
+/** How many register rows each swatch covers. "Not yet researched" has no count: it is everyone else. */
+const FAMILY_COUNT = COUNTRY_AI_LAWS.reduce<Record<string, number>>((acc, c) => {
+  const fam = resolveLawFamily(c.status, c.frameworkSlug);
+  acc[fam] = (acc[fam] ?? 0) + 1;
+  return acc;
+}, {});
+
+/** Countries drawn in the shared "other" ink: the legend names them, not a hue. */
+const OTHER_COUNTRIES = COUNTRY_AI_LAWS.filter(
+  (c) => c.status === 'binding' && resolveLawFamily('binding', c.frameworkSlug) === 'other',
+).map((c) => c.name);
 import { MAP_CARD_HEADING } from '@/lib/mapInk';
 import { BINDING_STATES, STATE_BINDING_COLOR } from '@/hooks/useStatesLayer';
 
@@ -41,11 +54,26 @@ export default function GlobeLegend() {
         Colour says which instrument binds the country.
       </p>
       <ul className="flex flex-col gap-1">
-        {LAW_FAMILIES.map((f) => (
+        {LAW_FAMILIES.filter((f) => f.id !== 'other' || OTHER_COUNTRIES.length > 0).map((f) => (
           <li key={f.id} className="flex items-start gap-2">
             <Swatch color={f.color} />
-            <span className="min-w-0">
-              <span className="block text-[0.75rem] text-white/90 leading-snug">{f.label}</span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-baseline gap-2 text-[0.75rem] text-white/90 leading-snug">
+                <span className="min-w-0">{f.label}</span>
+                {FAMILY_COUNT[f.id] ? (
+                  <span
+                    className="ml-auto font-mono text-[0.66rem] tabular-nums text-white/55"
+                    aria-label={`${FAMILY_COUNT[f.id]} ${FAMILY_COUNT[f.id] === 1 ? 'country' : 'countries'}`}
+                  >
+                    {FAMILY_COUNT[f.id]}
+                  </span>
+                ) : null}
+              </span>
+              {f.id === 'other' && OTHER_COUNTRIES.length > 0 && (
+                <span className="block text-[0.72rem] text-white/80 leading-snug">
+                  {OTHER_COUNTRIES.join(' · ')}
+                </span>
+              )}
               {f.note && (
                 <span className="block text-[0.72rem] text-white/70 leading-snug">{f.note}</span>
               )}

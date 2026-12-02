@@ -120,7 +120,7 @@ export const LAW_FAMILIES: LawFamilyStyle[] = [
     edge: INK.other.edge,
     fillOpacity: 0.95,
     height: 230000,
-    note: 'Each a separate statute. Hover or open a country to see which.',
+    note: 'Each its own statute. Hover or open a country to see which.',
   },
   {
     id: 'no-national-law',

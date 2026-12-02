@@ -27,6 +27,7 @@ export default function CountryPanel({
 }) {
   const law = COUNTRY_AI_LAWS.find((c) => c.name === country);
   const framework = law?.frameworkSlug ? FRAMEWORKS.find((f) => f.slug === law.frameworkSlug) : undefined;
+  const supplement = law?.supplementSlug ? FRAMEWORKS.find((f) => f.slug === law.supplementSlug) : undefined;
   const obligations = framework ? OBLIGATIONS.filter((o) => o.framework === framework.shortCode) : [];
   const places = GOVERNANCE_PLACES.filter((p) => p.country === country);
 
@@ -44,6 +45,12 @@ export default function CountryPanel({
           <p className="text-xs text-muted-foreground mt-0.5">
             {law ? STATUS_COPY[law.status] : 'Not yet researched in this register'}
           </p>
+          {/* A finding of "none" is a claim too, so it shows what it rests on. */}
+          {law?.source && (
+            <div className="mt-1.5">
+              <SourceChip source={law.source} />
+            </div>
+          )}
         </div>
         <button
           type="button"
@@ -114,6 +121,17 @@ export default function CountryPanel({
           <p className="text-sm font-medium text-foreground">{framework.name}</p>
           <p className="text-[0.65rem] font-mono text-muted-foreground mt-0.5">{framework.version}</p>
           <p className="text-xs text-muted-foreground leading-relaxed mt-1.5">{framework.summary}</p>
+        </section>
+      )}
+
+      {supplement && (
+        <section className="mt-4" aria-label="National law">
+          <p className="text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground mb-1.5">
+            National law on top
+          </p>
+          <p className="text-sm font-medium text-foreground">{supplement.name}</p>
+          <p className="text-[0.65rem] font-mono text-muted-foreground mt-0.5">{supplement.version}</p>
+          <p className="text-xs text-muted-foreground leading-relaxed mt-1.5">{supplement.summary}</p>
         </section>
       )}
 

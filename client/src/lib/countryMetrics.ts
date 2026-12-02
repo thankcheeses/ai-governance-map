@@ -145,7 +145,7 @@ export const METRICS: MetricDef[] = [
     id: 'evidence',
     label: 'Evidence',
     question: 'Strongest source on file',
-    basis: 'The best evidence tier cited for the country’s tracked obligations.',
+    basis: 'The best evidence tier cited for the country’s status or its tracked obligations.',
     property: 'm_evidence',
     bins: [
       { min: 0, label: 'No citation on file yet', color: PAPER },
@@ -185,7 +185,11 @@ export function metricValue(id: MetricId, country: string, today: Date = new Dat
       return Math.ceil((Math.min(...upcoming) - now) / DAY);
     }
     case 'evidence': {
+      // A "none" is a finding too: the row's own citation counts, as do the
+      // obligations' citations for a binding law.
+      const own = COUNTRY_AI_LAWS.find((c) => c.name === country)?.source;
       const ranks = obligations.map((o) => (o.source ? TIER_RANK[o.source.tier] : 0));
+      if (own) ranks.push(TIER_RANK[own.tier]);
       return ranks.length ? Math.max(...ranks) : 0;
     }
   }

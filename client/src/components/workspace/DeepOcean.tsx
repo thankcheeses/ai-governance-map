@@ -1,4 +1,5 @@
 import { X, ExternalLink } from 'lucide-react';
+import { CONTROLS, FRAMEWORKS, OBLIGATIONS } from '@/data/governance';
 
 // ---------------------------------------------------------------------------
 // The thing in the deep water.
@@ -45,7 +46,8 @@ export const DEEP_OCEAN_CARD: DeepOceanCard = {
     {
       label: 'This map',
       value:
-        '31 frameworks · 27 CCM-mapped controls · 75 obligations · runs entirely in your browser',
+        `${FRAMEWORKS.length} frameworks · ${CONTROLS.length} CCM-mapped controls · ` +
+        `${OBLIGATIONS.length} obligations · runs entirely in your browser`,
     },
   ],
   links: [
