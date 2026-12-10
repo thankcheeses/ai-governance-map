@@ -22,7 +22,8 @@ import {
   Moon,
   Sun,
 } from 'lucide-react';
-import { COUNTRY_AI_LAWS, FRAMEWORKS, STATE_AI_LAWS, isBinding } from '@/data/governance';
+import { COUNTRY_AI_LAWS, FRAMEWORKS, FRAMEWORK_TAG_LABEL, STATE_AI_LAWS, isBinding } from '@/data/governance';
+import { lawsMatching } from '@/data/topicSearch';
 import { stateHasBindingLaw } from '@/data/stateLaw';
 import { GOVERNANCE_PLACES } from '@/data/places';
 import { GLOBE_SKY, buildGlobeStyle } from '@/lib/globeStyle';
@@ -649,7 +650,16 @@ export default function MapWorkspace() {
         label: st.name,
         sub: stateHasBindingLaw(st.name) ? 'US state · binding AI law' : 'US state',
       }));
-    return [...places, ...states, ...countries];
+    // Laws by title or topic ("voice", "robocall", "AB 3030"), each opening the
+    // state or country that holds it.
+    const laws = lawsMatching(q).map((h) => ({
+      kind: h.target.kind,
+      id: h.target.id,
+      label: h.framework.name,
+      sub: [h.target.id, ...h.tags.map((t) => FRAMEWORK_TAG_LABEL[t])].join(' · '),
+      badge: 'Law',
+    }));
+    return [...places, ...states, ...countries, ...laws];
   }, [query]);
   // Keyboard position in the result list: arrows move it, Enter opens it.
   const [activeResult, setActiveResult] = useState(0);
@@ -801,8 +811,8 @@ export default function MapWorkspace() {
                   openResult(results[Math.min(activeResult, results.length - 1)]);
                 }
               }}
-              placeholder="Search a jurisdiction or institution"
-              aria-label="Search a jurisdiction or institution"
+              placeholder="Search a place, law or topic (try “voice”)"
+              aria-label="Search a place, law or topic"
               role="combobox"
               aria-expanded={results.length > 0}
               aria-controls="jurisdiction-results"
@@ -815,11 +825,11 @@ export default function MapWorkspace() {
                 id="jurisdiction-results"
                 role="listbox"
                 aria-label="Matching jurisdictions and institutions"
-                className="absolute top-full left-0 right-0 mt-1 bg-[#0b1220] border border-white/15 rounded-lg overflow-hidden z-40 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+                className="absolute top-full left-0 right-0 mt-1 max-h-[70vh] overflow-y-auto bg-[#0b1220] border border-white/15 rounded-lg z-40 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
               >
                 {results.map((r, i) => (
                   <li
-                    key={`${r.kind}-${r.id}`}
+                    key={`${r.kind}-${r.id}-${r.label}`}
                     id={`jurisdiction-result-${i}`}
                     role="option"
                     aria-selected={i === activeResult}
@@ -835,7 +845,7 @@ export default function MapWorkspace() {
                       <span className="block truncate text-[0.72rem] text-white/70">{r.sub}</span>
                     </span>
                     <span className="flex-shrink-0 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-white/45">
-                      {r.kind === 'place' ? 'Institution' : r.kind === 'state' ? 'US state' : 'Country'}
+                      {'badge' in r && r.badge ? r.badge : r.kind === 'place' ? 'Institution' : r.kind === 'state' ? 'US state' : 'Country'}
                     </span>
                   </li>
                 ))}
