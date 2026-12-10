@@ -2,6 +2,36 @@
 
 ## [Unreleased]
 
+### Researched: AI voice agents, and AI in health-insurance decisions
+- Seven laws whose text reaches AI voices on calls, each read on the legislature's own site unless its note says otherwise:
+  - California AB 2905 (Pub. Util. Code §2874, from 1 January 2025): the live opener of an automated dialing call must say if the message uses an AI voice.
+  - California AB 3030 (Health & Safety Code §1339.75, from 1 January 2025): AI-voiced patient calls about clinical information must speak a generative-AI disclaimer at the start and the end, and say how to reach a human.
+  - California AB 489 (Bus. & Prof. Code §§4999.8–4999.9, from 1 January 2026): an AI system may not imply that a licensed health professional is giving the care or advice.
+  - California AB 316 (Civ. Code §1714.46, from 1 January 2026): a defendant may not argue that the AI acted on its own.
+  - Pennsylvania Act 47 of 2026: artificial-voice robocalls need prior express written consent, and deceptive synthetic messaging is unlawful.
+  - Pennsylvania Act 99 of 2026: an ad that uses AI-generated content, audio included, in a way that could mislead must disclose it. It takes effect 21 December 2026.
+  - Arizona SB 1295 (A.R.S. §13-2006): using a computer-generated voice of another person to defraud is criminal impersonation.
+- Five laws on AI in claims, prior authorization and utilization review:
+  - Texas SB 815: no automated adverse determinations.
+  - Nebraska LB 77.
+  - Indiana HB 1271.
+  - Washington SB 5395.
+  - Alabama SB 63.
+  Texas was read in the enrolled text. The other four rest on an AMA brief or a policy tracker that says it checked the official record, and their rows are marked secondary.
+- Alabama, Arizona, Indiana, Nebraska and Pennsylvania now show a binding state AI statute. That makes 23 binding states, 57 binding laws, 119 obligations (115 cited) and 25 timeline events (all cited).
+- Not added, and why:
+  - The FCC's proposed rule requiring an AI disclosure at the start of every AI-voiced call (CG Docket 23-362) is still a proposal.
+  - The QUIET Act and the NO FAKES Act are bills.
+  - Arizona HB 2175 requires a medical director to review denials but never mentions AI.
+  - State election-deepfake laws that cover audio, in about half the states, are the next batch to research.
+
+### Search by law and topic
+- Search now finds laws as well as places. Typing "voice", "robocall" or "prior authorization" lists every binding law tagged for that topic, and a law's title or number ("AB 3030") finds it too. Each result opens the state or country that holds it.
+- Two topic tags, "Voice AI" and "Payer AI", appear beside a law's name in the state and country panels. A tag means the law's text reaches that kind of system, not that it applies to a given deployment, and hovering a tag says so.
+- The United States panel lists the federal rules in the register (HIPAA Security Rule, ONC HTI-1, the FCC's AI-voice ruling) instead of only pointing to the states.
+- "Start here" with "US states" selected now covers every state law in the register; it had been limited to seven states.
+- Timeline rows no longer share a React key when two events fall on the same date.
+
 ### Researched: 49 more countries and 18 more state laws
 - The register now records 85 countries (it had 36): 33 with a binding national AI law and 52 checked with none. Every new row cites the document it rests on, with the date it was checked. Most "none" rows rest on law-firm or news reporting, and their notes say so.
 - Three new binding national laws: Kazakhstan (Law No. 230-VIII ZRK, in force 18 January 2026), Peru (Supreme Decree 115-2025-PCM under Law 31814, in force 22 January 2026, with high-risk duties phased in by sector from September 2026) and El Salvador (Legislative Decree 234, in force 11 March 2025). The notes say that Peru's regulation creates no sanctions of its own and that El Salvador's main duty is disclosure.

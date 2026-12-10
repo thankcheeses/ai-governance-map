@@ -82,7 +82,7 @@ export default function TimelineSection({ frameworkFilter, onFrameworkFilterChan
               const days = daysUntil(ev.date);
               return (
                 <motion.article
-                  key={ev.date}
+                  key={`${ev.date}-${ev.label}`}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-20px' }}

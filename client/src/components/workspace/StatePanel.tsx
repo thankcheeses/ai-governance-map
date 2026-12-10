@@ -2,6 +2,7 @@ import { X } from 'lucide-react';
 import { daysUntil } from '@/data/governance';
 import { stateProfile } from '@/data/stateLaw';
 import SourceChip from '@/components/dashboard/SourceChip';
+import TagChips from './TagChips';
 
 /**
  * One US state: its own instruments first, then the federal ones that apply
@@ -56,7 +57,9 @@ export default function StatePanel({ state, onClose }: { state: string; onClose:
           <p className="text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground mb-1.5">
             {f.jurisdiction.toLowerCase().includes('city') ? 'City instrument' : 'State instrument'}
           </p>
-          <p className="text-sm font-medium text-foreground">{f.name}</p>
+          <p className="text-sm font-medium text-foreground">
+            {f.name} <TagChips slug={f.slug} />
+          </p>
           <p className="text-[0.65rem] font-mono text-muted-foreground mt-0.5">
             {f.type} · {f.version}
           </p>
@@ -108,7 +111,7 @@ export default function StatePanel({ state, onClose }: { state: string; onClose:
           <ul className="flex flex-col gap-1">
             {federal.map((f) => (
               <li key={f.slug} className="text-xs text-muted-foreground leading-snug">
-                <span className="text-foreground">{f.name}</span> — {f.version}
+                <span className="text-foreground">{f.name}</span> — {f.version} <TagChips slug={f.slug} />
               </li>
             ))}
           </ul>

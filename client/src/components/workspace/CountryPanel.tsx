@@ -2,6 +2,8 @@ import { X } from 'lucide-react';
 import { COUNTRY_AI_LAWS, FRAMEWORKS, OBLIGATIONS, daysUntil } from '@/data/governance';
 import { GOVERNANCE_PLACES } from '@/data/places';
 import SourceChip from '@/components/dashboard/SourceChip';
+import { FEDERAL_BINDING } from '@/data/stateLaw';
+import TagChips from './TagChips';
 import { METRICS, type MetricId, binFor, describeMetric } from '@/lib/countryMetrics';
 
 const STATUS_COPY: Record<string, string> = {
@@ -70,6 +72,27 @@ export default function CountryPanel({
         </p>
       )}
 
+      {country === 'United States of America' && FEDERAL_BINDING.length > 0 && (
+        <section className="mt-4">
+          <p className="text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground mb-1.5">
+            Federal rules in this register · apply in every state
+          </p>
+          <ul className="flex flex-col gap-2">
+            {FEDERAL_BINDING.map((f) => (
+              <li key={f.slug}>
+                <p className="text-xs text-foreground leading-snug">
+                  {f.name} <TagChips slug={f.slug} />
+                </p>
+                <p className="text-[0.65rem] font-mono text-muted-foreground mt-0.5">{f.version}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[0.65rem] text-muted-foreground mt-2 leading-relaxed">
+            Sector rules, not AI statutes: whether one reaches your system depends on what it does.
+          </p>
+        </section>
+      )}
+
       {!law && (
         <p className="text-xs text-muted-foreground leading-relaxed mt-4 border border-dashed border-border rounded-md p-3">
           This register has not researched {country}. That is a gap here, not a finding about the
@@ -118,7 +141,9 @@ export default function CountryPanel({
           <p className="text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground mb-1.5">
             Instrument
           </p>
-          <p className="text-sm font-medium text-foreground">{framework.name}</p>
+          <p className="text-sm font-medium text-foreground">
+            {framework.name} <TagChips slug={framework.slug} />
+          </p>
           <p className="text-[0.65rem] font-mono text-muted-foreground mt-0.5">{framework.version}</p>
           <p className="text-xs text-muted-foreground leading-relaxed mt-1.5">{framework.summary}</p>
         </section>
@@ -129,7 +154,9 @@ export default function CountryPanel({
           <p className="text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground mb-1.5">
             National law on top
           </p>
-          <p className="text-sm font-medium text-foreground">{supplement.name}</p>
+          <p className="text-sm font-medium text-foreground">
+            {supplement.name} <TagChips slug={supplement.slug} />
+          </p>
           <p className="text-[0.65rem] font-mono text-muted-foreground mt-0.5">{supplement.version}</p>
           <p className="text-xs text-muted-foreground leading-relaxed mt-1.5">{supplement.summary}</p>
         </section>

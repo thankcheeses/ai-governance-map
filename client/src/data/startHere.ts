@@ -106,7 +106,9 @@ export interface JurisdictionProfile {
 export const JURISDICTIONS: JurisdictionProfile[] = [
   { id: 'eu', label: 'European Union', match: ['EU', 'Council of Europe'] },
   { id: 'us-fed', label: 'United States (federal)', match: ['US'] },
-  { id: 'us-state', label: 'US states', match: ['California', 'Colorado', 'Illinois', 'New York', 'Texas', 'Utah', 'Tennessee'] },
+  // Every state instrument is written "<State>, USA" (Tennessee's older entry "US (Tennessee)"),
+  // so new state laws join this region without editing the list.
+  { id: 'us-state', label: 'US states', match: [', USA', 'US ('] },
   { id: 'kr', label: 'South Korea', match: ['South Korea'] },
   { id: 'cn', label: 'China', match: ['China'] },
   { id: 'in', label: 'India', match: ['India'] },

@@ -8,7 +8,8 @@
 export interface Framework {
   slug: string;
   shortCode: 'EU' | 'ISO' | 'NIST' | 'CAISSI' | 'OECD' | 'SG' | 'OWASP' | 'CO' | 'HIPAA' | 'CA' | 'IL' | 'NY' | 'TX' | 'UT' | 'KR' | 'CN' | 'IN' | 'GDPR' | 'COE' | 'UNESCO' | 'FDA' | 'ONC' | 'WHO' | 'CHAI' | 'TCPA' | 'TN' | 'TFAIA' | 'AICM' | 'IEEE' | 'VN' | 'NHID'
-    | 'KZ' | 'PE' | 'SV' | 'IT' | 'DE' | 'IE' | 'PL' | 'FI' | 'RAISE' | 'NYAC' | 'CA243' | 'CA1120' | 'ILWOPR' | 'IL315' | 'UTMH' | 'COCAI' | 'CT' | 'GA' | 'WA' | 'OR' | 'IA' | 'ID' | 'HI' | 'RI' | 'ME' | 'NV' | 'MD';
+    | 'KZ' | 'PE' | 'SV' | 'IT' | 'DE' | 'IE' | 'PL' | 'FI' | 'RAISE' | 'NYAC' | 'CA243' | 'CA1120' | 'ILWOPR' | 'IL315' | 'UTMH' | 'COCAI' | 'CT' | 'GA' | 'WA' | 'OR' | 'IA' | 'ID' | 'HI' | 'RI' | 'ME' | 'NV' | 'MD'
+    | 'CA2905' | 'CA3030' | 'CA489' | 'CA316' | 'PA' | 'PA99' | 'AZ' | 'TX815' | 'NE' | 'INHB' | 'WA5395' | 'AL';
   name: string;
   type: string;
   jurisdiction: string;
@@ -310,6 +311,66 @@ export const FRAMEWORKS: Framework[] = [
     summary: "Carriers, PBMs and private review agents that use AI in utilization review must meet statutory standards, and carriers must report quarterly whether AI was used in adverse decisions.",
   },
   {
+    slug: "ca-ab-2905", shortCode: "CA2905", name: "California AB 2905 (AI voices in robocalls)",
+    type: 'Regulation (Binding)', jurisdiction: "California, USA", version: "Ch. 316, Stats. 2024; Pub. Util. Code §2874; effective 1 Jan 2025", coverage: 0,
+    summary: "Amends California’s automatic dialing-announcing device law. The live opening announcement that must precede a prerecorded message now also has to tell the person called if the message uses an artificial voice, meaning one generated or significantly altered using AI.",
+  },
+  {
+    slug: "ca-ab-3030", shortCode: "CA3030", name: "California AB 3030 (generative AI in patient communications)",
+    type: 'Regulation (Binding)', jurisdiction: "California, USA", version: "Health & Safety Code §1339.75; effective 1 Jan 2025", coverage: 0,
+    summary: "Health facilities, clinics and physician offices that use generative AI to write or voice patient communications about clinical information must include an AI disclaimer and say how to reach a human. On calls, the disclaimer is spoken at the start and at the end. Messages read and reviewed by a licensed provider are exempt, and scheduling, billing and other administrative matters are outside it.",
+  },
+  {
+    slug: "ca-ab-489", shortCode: "CA489", name: "California AB 489 (AI posing as licensed health professionals)",
+    type: 'Regulation (Binding)', jurisdiction: "California, USA", version: "Chaptered 11 Oct 2025; Bus. & Prof. Code §§4999.8–4999.9; operative 1 Jan 2026", coverage: 0,
+    summary: "An AI or generative AI system may not use terms, letters or phrases, in its advertising or in how it works, that indicate or imply its care or advice comes from a licensed health professional. Each licensing board enforces it against whoever develops or deploys the system.",
+  },
+  {
+    slug: "ca-ab-316", shortCode: "CA316", name: "California AB 316 (no “the AI did it” defense)",
+    type: 'Regulation (Binding)', jurisdiction: "California, USA", version: "Ch. 672, Stats. 2025; Civ. Code §1714.46; operative 1 Jan 2026", coverage: 0,
+    summary: "In a civil action over harm allegedly caused by AI, a defendant who developed, modified or used it may not argue that the AI acted autonomously. It removes a defense; it does not create a new duty.",
+  },
+  {
+    slug: "pa-act-47-2026", shortCode: "PA", name: "Pennsylvania Act 47 of 2026 (robocalls and synthetic messaging)",
+    type: 'Regulation (Binding)', jurisdiction: "Pennsylvania, USA", version: "SB 992, approved 20 Jul 2026; amends the Telemarketer Registration Act; effective after 90 days", coverage: 0,
+    summary: "Rewrites the state telemarketing law. A robocall now covers calls that deliver prerecorded or artificial-voice messages, robocalls need the called party’s prior express written consent, and using synthetic or computer-generated messaging to defraud, deceive or mislead a subscriber is unlawful.",
+  },
+  {
+    slug: "pa-ai-deceptive-advertising", shortCode: "PA99", name: "Pennsylvania Artificial Intelligence Deceptive Advertising Act (Act 99 of 2026)",
+    type: 'Regulation (Binding)', jurisdiction: "Pennsylvania, USA", version: "SB 806, approved 22 Oct 2026; effective after 60 days (21 Dec 2026)", coverage: 0,
+    summary: "An advertiser may not run an ad that uses AI-generated or significantly AI-modified content, audio included, in a way that creates a false impression about what is advertised, unless it clearly discloses the AI. Spoken disclosures must be loud and slow enough to hear and understand. Fiction, parody and text-only content are excepted.",
+  },
+  {
+    slug: "az-sb-1295", shortCode: "AZ", name: "Arizona SB 1295 (fraudulent computer-generated voices)",
+    type: 'Regulation (Binding)', jurisdiction: "Arizona, USA", version: "Laws 2025, ch. 184; A.R.S. §13-2006", coverage: 0,
+    summary: "Makes it criminal impersonation to use a computer-generated voice recording, image or video of another person with intent to defraud.",
+  },
+  {
+    slug: "tx-sb-815", shortCode: "TX815", name: "Texas SB 815 (AI in utilization review)",
+    type: 'Regulation (Binding)', jurisdiction: "Texas, USA", version: "89th Leg. (R) 2025; Ins. Code §4201.156; effective 1 Sep 2025", coverage: 0,
+    summary: "A utilization review agent may not use an automated decision system to make, wholly or partly, an adverse determination. The Department of Insurance may audit how an agent uses such systems.",
+  },
+  {
+    slug: "ne-lb-77", shortCode: "NE", name: "Nebraska LB 77 (AI in prior authorization)",
+    type: 'Regulation (Binding)', jurisdiction: "Nebraska, USA", version: "Ensuring Transparency in Prior Authorization Act; signed 4 Jun 2025; effective 1 Jan 2026", coverage: 0,
+    summary: "AI output may not be the sole basis for denying, delaying or modifying health care services on medical-necessity grounds, and AI use in utilization review must be disclosed.",
+  },
+  {
+    slug: "in-hb-1271", shortCode: "INHB", name: "Indiana HB 1271 (AI in claims and downcoding)",
+    type: 'Regulation (Binding)', jurisdiction: "Indiana, USA", version: "P.L. 88-2026; effective 1 Jul 2026", coverage: 0,
+    summary: "Insurers may not use AI as the sole basis to downcode a claim without human review of the medical record, and must disclose AI use in prior-authorization adverse determinations and downcoding.",
+  },
+  {
+    slug: "wa-sb-5395", shortCode: "WA5395", name: "Washington SB 5395 (AI in prior authorization)",
+    type: 'Regulation (Binding)', jurisdiction: "Washington, USA", version: "Laws of 2026, ch. 157; effective 11 Jun 2026, two sections from 1 Jan 2027", coverage: 0,
+    summary: "AI may not be the sole means of denying, delaying or modifying health care services, and medical-necessity denials need review by a licensed provider.",
+  },
+  {
+    slug: "al-sb-63", shortCode: "AL", name: "Alabama SB 63 (AI in utilization review)",
+    type: 'Regulation (Binding)', jurisdiction: "Alabama, USA", version: "Act 2026-589; effective 1 Oct 2026", coverage: 0,
+    summary: "A licensed physician or other qualified professional who can evaluate any AI recommendation must make medical-necessity denials of prior authorization, and plans must disclose AI use in utilization review.",
+  },
+  {
     slug: 'nhid-clinical', shortCode: 'NHID', name: 'NHID-Clinical v1.3',
     type: 'Reference Implementation (Voluntary)', jurisdiction: 'Healthcare voice / Global', version: 'v1.3 — public comment NIST-2025-0035-0026', coverage: 0,
     summary: 'Open behavioral baseline for AI voice agents on B2B healthcare payer–provider administrative calls — identity disclosure before any protected data, no claim of human status, human handoff on request, and an audit trace. Scope is administrative calls only: patient-facing calls and clinical decision support are expressly out of scope. A voluntary, testable proposal (CC BY 4.0) — not law, not an official standard, not a certification, and not a general healthcare AI mandate. Reference-implementation, evaluation and audit-event work has continued past the published v1.3 baseline; v1.3 remains the citable public-comment artifact. Orthogonal to CCM: it governs voice-channel behavior, not CCM control domains. Conflict of interest: authored by the same person who built this register, disclosed here and at the top of its panel rather than in a footnote. Listed here as one framework among the rest, not first, and its reference module is off by default. Coverage reads 0%: none of the register\u2019s 27 controls maps to any of its five v1.3 controls by code; two cite its Layer 3 authentication layer, which is not one of the five. It previously read 100% only because its own module supplied its own controls.',
@@ -327,6 +388,60 @@ export const FRAMEWORKS: Framework[] = [
 // ones, so the coverage figures below are deliberately unflattering: an
 // unsourced row is a known gap, not a silent assumption.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Topic tags: a second way into the register.
+//
+// A reader building an AI voice agent does not think in jurisdictions first.
+// They think "what rules reach a phone call made by a machine?". Tags answer
+// that across every jurisdiction at once, without a second hand-kept list of
+// laws: a tag only points at instruments the register already carries.
+//
+// A tag means the instrument's text reaches that kind of system. It does not
+// mean the instrument applies to a given deployment; that turns on facts this
+// map does not have.
+// ---------------------------------------------------------------------------
+
+export type FrameworkTag = 'voice' | 'payer';
+
+export const FRAMEWORK_TAG_LABEL: Record<FrameworkTag, string> = {
+  voice: 'Voice AI',
+  payer: 'Payer AI',
+};
+
+export const FRAMEWORK_TAG_DESCRIPTION: Record<FrameworkTag, string> = {
+  voice: 'Its text reaches AI voices on calls: consent, disclosure, voice cloning or AI posing as a person.',
+  payer: 'Its text reaches health insurers using AI in claims, prior authorization or utilization review.',
+};
+
+/** Words a reader might search with, per tag. */
+export const FRAMEWORK_TAG_TERMS: Record<FrameworkTag, string[]> = {
+  voice: ['voice', 'voice ai', 'voice agent', 'robocall', 'phone call', 'calls', 'caller', 'telemarketing', 'voice clone', 'deepfake audio'],
+  payer: ['payer', 'prior auth', 'prior authorization', 'utilization review', 'claims denial', 'health insurer', 'insurer ai'],
+};
+
+export const FRAMEWORK_TAGS: Record<string, FrameworkTag[]> = {
+  'tcpa-ai-voice': ['voice'],
+  'tn-elvis-act': ['voice'],
+  'eu-ai-act': ['voice'],
+  'utah-ai-policy-act': ['voice'],
+  'china-genai-interim-measures': ['voice'],
+  'ca-ab-2905': ['voice'],
+  'ca-ab-3030': ['voice'],
+  'ca-ab-489': ['voice'],
+  'pa-act-47-2026': ['voice'],
+  'pa-ai-deceptive-advertising': ['voice'],
+  'az-sb-1295': ['voice'],
+  'ca-sb-1120': ['payer'],
+  'maryland-hb-820': ['payer'],
+  'tx-sb-815': ['payer'],
+  'ne-lb-77': ['payer'],
+  'in-hb-1271': ['payer'],
+  'wa-sb-5395': ['payer'],
+  'al-sb-63': ['payer'],
+};
+
+export const frameworkTags = (slug: string): FrameworkTag[] => FRAMEWORK_TAGS[slug] ?? [];
+
 export type EvidenceTier = 'primary' | 'official-guidance' | 'secondary';
 
 export interface SourceRef {
@@ -501,6 +616,20 @@ export const OBLIGATIONS: Obligation[] = [
   { id: 'obl97', title: "Disclose AI chatbots in commerce", framework: "ME", topic: "Transparency", type: 'mandatory', effective: "2025-09-24", severity: "high", summary: "A business must clearly disclose that a consumer is dealing with AI where the chatbot could make a reasonable consumer think they are dealing with a human.", source: { tier: "primary", citation: "Maine Revisor, 10 M.R.S. §1500-DD (P.L. 2025, c. 294)", provision: "10 M.R.S. §1500-DD", url: "https://legislature.maine.gov/statutes/10/title10sec1500-DD.html", checked: "2026-12-01", note: "Statute text confirmed; the effective date is not verified." } },
   { id: 'obl98', title: "No AI mental-health care", framework: "NV", topic: "Prohibited Practices", type: 'mandatory', effective: "2025-07-01", severity: "critical", summary: "No AI system may be offered that performs, or claims to perform, professional mental or behavioral health care.", source: { tier: "primary", citation: "Nev. AB 406 (83rd Sess. 2025), enrolled; NRS ch. 433 and 629", provision: "NRS ch. 433", url: "https://archive.leg.state.nv.us/Session/83rd2025/Bills/AB/AB406_EN.pdf", checked: "2026-12-01", note: "The 1 Jul 2025 effective date comes from a law-firm note." } },
   { id: 'obl99', title: "Standards for AI in utilization review", framework: "MD", topic: "Human Oversight", type: 'mandatory', effective: "2025-10-01", severity: "high", summary: "AI tools used in utilization review must meet statutory standards, including clinician involvement in adverse determinations, and carriers must report their use quarterly.", source: { tier: "primary", citation: "Maryland HB 820 (2025), Chapter 747; MIA Bulletin 25-9", provision: "Md. Ins. §15-10B-05.1", url: "https://mgaleg.maryland.gov/mgawebsite/legislation/details/hb0820?ys=2025RS", checked: "2026-12-01" } },
+  { id: 'obl100', title: "Say when a robocall uses an AI voice", framework: "CA2905", topic: "Disclosure", type: 'mandatory', effective: "2025-01-01", severity: "high", summary: "A call placed with an automatic dialing-announcing device must open with a live, unrecorded announcement. That announcement must now also tell the person called if the prerecorded message uses an artificial voice generated or significantly altered using AI.", source: { tier: "primary", citation: "Cal. Pub. Util. Code §2874, as amended by AB 2905 (Ch. 316, Stats. 2024)", provision: "§2874(a)(3), (c)(2)", url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=2874", checked: "2026-12-10", note: "Code text and chaptering read on the California Legislature’s site." } },
+  { id: 'obl101', title: "Disclose generative AI on patient calls, at the start and the end", framework: "CA3030", topic: "Disclosure", type: 'mandatory', effective: "2025-01-01", severity: "high", summary: "A patient communication about clinical information that generative AI produced must carry a disclaimer. On audio it is spoken at the start and the end of the interaction; in chat it stays on screen throughout.", source: { tier: "primary", citation: "Cal. Health & Safety Code §1339.75 (AB 3030, 2024)", provision: "§1339.75(a)(1)(A)–(D)", url: "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=&chapter=2.13.&division=2.&lawCode=HSC&part=&title=", checked: "2026-12-10", note: "Code text read on the California Legislature’s site. Exempt where a licensed provider read and reviewed the communication (§1339.75(b))." } },
+  { id: 'obl102', title: "Tell patients how to reach a human", framework: "CA3030", topic: "Human Oversight", type: 'mandatory', effective: "2025-01-01", severity: "high", summary: "The same communications must give clear instructions for contacting a human health care provider, employee or other appropriate person.", source: { tier: "primary", citation: "Cal. Health & Safety Code §1339.75 (AB 3030, 2024)", provision: "§1339.75(a)(2)", url: "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=&chapter=2.13.&division=2.&lawCode=HSC&part=&title=", checked: "2026-12-10", note: "Code text read on the California Legislature’s site." } },
+  { id: 'obl103', title: "Never imply a licensed human is giving the care", framework: "CA489", topic: "Voice Agent & Non-Human Identity", type: 'mandatory', effective: "2026-01-01", severity: "critical", summary: "An AI system may not use words, letters or phrases, in its advertising or its functionality, that indicate or imply its care, advice, reports or assessments come from a licensed health professional.", source: { tier: "primary", citation: "California AB 489 (2025–2026), Bus. & Prof. Code ch. 15.5", provision: "Bus. & Prof. Code §4999.9", url: "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB489", checked: "2026-12-10", note: "Chaptered text read via search-engine extracts, not a full page read. Chaptered 11 Oct 2025; the 1 Jan 2026 operative date follows the default rule for a non-urgency statute." } },
+  { id: 'obl104', title: "No “the AI acted on its own” defense", framework: "CA316", topic: "Accountability", type: 'mandatory', effective: "2026-01-01", severity: "high", summary: "A defendant who developed, modified or used AI alleged to have caused harm may not assert that the AI autonomously caused it.", source: { tier: "primary", citation: "Cal. Civ. Code §1714.46 (AB 316, Ch. 672, Stats. 2025)", provision: "§1714.46(b)", url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1714.46.", checked: "2026-12-10", note: "Code text and chaptering (13 Oct 2025) read on the California Legislature’s site. The 1 Jan 2026 operative date follows the default rule for a non-urgency statute." } },
+  { id: 'obl105', title: "Get written consent before artificial-voice robocalls", framework: "PA", topic: "Consent", type: 'mandatory', effective: "2026-10-18", severity: "critical", summary: "A robocall, now defined to include automated calls that deliver prerecorded or artificial-voice messages, may not be made to a residential, business or wireless line without the called party’s prior express written consent, unless it is for emergency purposes or otherwise exempt.", source: { tier: "primary", citation: "Pennsylvania Act 47 of 2026 (SB 992), amending the Telemarketer Registration Act (Act 147 of 1996)", provision: "Definition of “robocall”; unlawful acts (11)", url: "https://www.palegis.us/WU01/LI/LI/US/HTM/2026/0/0047..HTM", checked: "2026-12-10", note: "Act text read on the General Assembly’s site. It takes effect 90 days after approval on 20 Jul 2026; the 18 Oct 2026 date is computed, not stated." } },
+  { id: 'obl106', title: "No synthetic messaging that deceives", framework: "PA", topic: "Prohibited Practices", type: 'mandatory', effective: "2026-10-18", severity: "high", summary: "Using any technology, or synthetic or computer-generated messaging, to defraud, deceive or mislead a telephone subscriber is unlawful.", source: { tier: "primary", citation: "Pennsylvania Act 47 of 2026 (SB 992), amending the Telemarketer Registration Act (Act 147 of 1996)", provision: "Unlawful acts (13)", url: "https://www.palegis.us/WU01/LI/LI/US/HTM/2026/0/0047..HTM", checked: "2026-12-10", note: "Act text read on the General Assembly’s site. Effective date computed as above." } },
+  { id: 'obl107', title: "Disclose AI-generated content in ads, audio included", framework: "PA99", topic: "Disclosure", type: 'mandatory', effective: "2026-12-21", severity: "high", summary: "An ad that uses AI-generated or significantly modified content in a way that could mislead about what is advertised must say so clearly, in the same medium, the first time the content is presented. Spoken disclosures must be audible and understandable.", source: { tier: "primary", citation: "Pennsylvania Act 99 of 2026 (SB 806), Artificial Intelligence Deceptive Advertising Act", provision: "§§3–4", url: "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?sessind=0&actnum=99&txttype=htm&sessyr=2026", checked: "2026-12-10", note: "Act text read on the General Assembly’s site. It takes effect 60 days after approval on 22 Oct 2026; the 21 Dec 2026 date is computed. Civil fine up to $3,000 (§5)." } },
+  { id: 'obl108', title: "No fraud with a computer-generated voice", framework: "AZ", topic: "Prohibited Practices", type: 'mandatory', effective: "2025-09-26", severity: "critical", summary: "Using a computer-generated voice recording, image or video of another person with intent to defraud is criminal impersonation.", source: { tier: "primary", citation: "Arizona SB 1295 (2025), Laws 2025, ch. 184", provision: "A.R.S. §13-2006(A)(4)", url: "https://www.azleg.gov/legtext/57leg/1r/laws/0184.htm", checked: "2026-12-10", note: "Chapter text read via search-engine extracts, not a full page read. The 26 Sep 2025 general effective date comes from a secondary source." } },
+  { id: 'obl109', title: "No automated adverse determinations", framework: "TX815", topic: "Human Oversight", type: 'mandatory', effective: "2025-09-01", severity: "critical", summary: "A utilization review agent may not use an automated decision system to make an adverse determination, wholly or partly. The Department of Insurance may audit the agent’s use of such systems.", source: { tier: "primary", citation: "Texas SB 815, 89th Leg. (R), enrolled", provision: "Ins. Code §4201.156", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00815F.htm", checked: "2026-12-10", note: "Enrolled text read via search-engine extracts, not a full page read. The 1 Sep 2025 effective date comes from a policy tracker." } },
+  { id: 'obl110', title: "AI may not be the sole basis for a denial", framework: "NE", topic: "Human Oversight", type: 'mandatory', effective: "2026-01-01", severity: "high", summary: "AI output may not be the sole basis for denying, delaying or modifying health care services on medical-necessity grounds, and AI use in utilization review must be disclosed.", source: { tier: "secondary", citation: "American Medical Association, State Legislative Activity: AI in health care (Nov 2025); Nebraska LB 77 (2025)", provision: "LB 77, Ensuring Transparency in Prior Authorization Act", url: "https://www.ama-assn.org/system/files/issue-brief-state-legislative-update-ai-health-care.pdf", checked: "2026-12-10", note: "The slip law is on the Nebraska Legislature site but was not read here. Dates come from a policy tracker." } },
+  { id: 'obl111', title: "Human review before AI downcoding; disclose AI use", framework: "INHB", topic: "Human Oversight", type: 'mandatory', effective: "2026-07-01", severity: "high", summary: "An insurer may not use AI as the sole basis to downcode a claim without a human reviewing the medical record, and must disclose AI use in prior-authorization adverse determinations and downcoding.", source: { tier: "secondary", citation: "AI Laws by State, Healthcare AI tracker: Indiana HB 1271 (P.L. 88-2026)", url: "https://www.ailawsbystate.com/tools/healthcare-ai-tracker", checked: "2026-12-10", note: "Read from a policy tracker that states it checked each enacted row against the official record on 5 Dec 2026. The statute text was not read here." } },
+  { id: 'obl112', title: "AI may not be the sole means of denial", framework: "WA5395", topic: "Human Oversight", type: 'mandatory', effective: "2026-06-11", severity: "high", summary: "AI may not be the sole means to deny, delay or modify health care services; medical-necessity denials need review by a licensed provider.", source: { tier: "secondary", citation: "AI Laws by State, Healthcare AI tracker: Washington SB 5395 (Laws of 2026, ch. 157)", url: "https://www.ailawsbystate.com/tools/healthcare-ai-tracker", checked: "2026-12-10", note: "Read from a policy tracker that states it checked each enacted row against the official record on 5 Dec 2026. The statute text was not read here." } },
+  { id: 'obl113', title: "A clinician decides denials; disclose AI use", framework: "AL", topic: "Human Oversight", type: 'mandatory', effective: "2026-10-01", severity: "high", summary: "A licensed physician or other qualified professional who can evaluate any AI recommendation must make medical-necessity denials of prior authorization, and plans must disclose AI use in utilization review.", source: { tier: "secondary", citation: "AI Laws by State, Healthcare AI tracker: Alabama SB 63 (Act 2026-589)", url: "https://www.ailawsbystate.com/tools/healthcare-ai-tracker", checked: "2026-12-10", note: "Read from a policy tracker that states it checked each enacted row against the official record on 5 Dec 2026. The statute text was not read here." } },
 ];
 
 export interface StateAILaw {
@@ -511,9 +640,9 @@ export interface StateAILaw {
 }
 
 export const STATE_AI_LAWS: StateAILaw[] = [
-  { name: 'Alabama', postalCode: 'AL', status: 'none' },
+  { name: 'Alabama', postalCode: 'AL', status: 'binding', frameworkSlug: 'al-sb-63' },
   { name: 'Alaska', postalCode: 'AK', status: 'none' },
-  { name: 'Arizona', postalCode: 'AZ', status: 'none' },
+  { name: 'Arizona', postalCode: 'AZ', status: 'binding', frameworkSlug: 'az-sb-1295' },
   { name: 'Arkansas', postalCode: 'AR', status: 'none' },
   { name: 'California', postalCode: 'CA', status: 'binding', frameworkSlug: 'california-ai-transparency-act' },
   { name: 'Colorado', postalCode: 'CO', status: 'binding', frameworkSlug: 'colorado-ai-act' },
@@ -525,7 +654,7 @@ export const STATE_AI_LAWS: StateAILaw[] = [
   { name: 'Hawaii', postalCode: 'HI', status: 'binding', frameworkSlug: "hawaii-act-248" },
   { name: 'Idaho', postalCode: 'ID', status: 'binding', frameworkSlug: "idaho-s-1297" },
   { name: 'Illinois', postalCode: 'IL', status: 'binding', frameworkSlug: 'illinois-hb3773' },
-  { name: 'Indiana', postalCode: 'IN', status: 'none' },
+  { name: 'Indiana', postalCode: 'IN', status: 'binding', frameworkSlug: 'in-hb-1271' },
   { name: 'Iowa', postalCode: 'IA', status: 'binding', frameworkSlug: "iowa-sf-2417" },
   { name: 'Kansas', postalCode: 'KS', status: 'none' },
   { name: 'Kentucky', postalCode: 'KY', status: 'none' },
@@ -538,7 +667,7 @@ export const STATE_AI_LAWS: StateAILaw[] = [
   { name: 'Mississippi', postalCode: 'MS', status: 'none' },
   { name: 'Missouri', postalCode: 'MO', status: 'none' },
   { name: 'Montana', postalCode: 'MT', status: 'none' },
-  { name: 'Nebraska', postalCode: 'NE', status: 'none' },
+  { name: 'Nebraska', postalCode: 'NE', status: 'binding', frameworkSlug: 'ne-lb-77' },
   { name: 'Nevada', postalCode: 'NV', status: 'binding', frameworkSlug: "nevada-ab-406" },
   { name: 'New Hampshire', postalCode: 'NH', status: 'none' },
   { name: 'New Jersey', postalCode: 'NJ', status: 'none' },
@@ -549,7 +678,7 @@ export const STATE_AI_LAWS: StateAILaw[] = [
   { name: 'Ohio', postalCode: 'OH', status: 'none' },
   { name: 'Oklahoma', postalCode: 'OK', status: 'none' },
   { name: 'Oregon', postalCode: 'OR', status: 'binding', frameworkSlug: "oregon-sb-1546" },
-  { name: 'Pennsylvania', postalCode: 'PA', status: 'none' },
+  { name: 'Pennsylvania', postalCode: 'PA', status: 'binding', frameworkSlug: 'pa-act-47-2026' },
   { name: 'Rhode Island', postalCode: 'RI', status: 'binding', frameworkSlug: "rhode-island-ch-376" },
   { name: 'South Carolina', postalCode: 'SC', status: 'none' },
   { name: 'South Dakota', postalCode: 'SD', status: 'none' },
@@ -865,6 +994,7 @@ export interface TimelineEvent {
 
 export const TIMELINE_EVENTS: TimelineEvent[] = [
   { date: '2024-08-01', label: 'EU AI Act entered into force', status: 'past', detail: 'Regulation (EU) 2024/1689 published and in force.', source: { tier: 'primary', citation: 'Regulation (EU) 2024/1689 (AI Act)', provision: 'Art. 113', url: OJ_AI_ACT, checked: '2026-10-01' } },
+  { date: "2025-01-01", label: "California: AI voices must be disclosed on robocalls and patient calls", status: 'past', detail: "AB 2905 adds an AI-voice notice to the live opener of automated dialing calls. AB 3030 requires a spoken generative-AI disclaimer at the start and end of AI-voiced patient calls about clinical information, with a way to reach a human.", source: { tier: "primary", citation: "Cal. Pub. Util. Code §2874 (AB 2905, Ch. 316, Stats. 2024); Cal. Health & Safety Code §1339.75 (AB 3030, 2024)", url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=2874", checked: "2026-12-10", note: "Both code sections read on the California Legislature’s site, each marked effective 1 January 2025." } },
   { date: '2025-01-20', label: 'US: EO 14110 revoked', status: 'past', detail: 'Federal policy (non-binding on private deployers): the 2023 Safe, Secure & Trustworthy AI executive order was rescinded, ending its model safety-reporting and agency Chief AI Officer directives.', source: { tier: 'primary', citation: 'Executive Order 14148, Initial Rescissions of Harmful Executive Orders and Actions (signed 20 January 2025), 90 FR 8237 (28 January 2025)', provision: 'Sec. 2(ggg)', url: 'https://www.federalregister.gov/documents/2025/01/28/2025-01901/initial-rescissions-of-harmful-executive-orders-and-actions', checked: '2026-11-14', note: 'Revocation line read in the Federal Register. The description of what the revoked order had directed is this register\'s summary, not text from EO 14148.' } },
   { date: '2025-01-23', label: 'US: EO 14179 — Removing Barriers to American Leadership in AI', status: 'past', detail: 'Federal policy: directs an AI Action Plan and rollback of EO 14110-era actions. Aimed at federal agencies — not enforceable law on private deployers.', source: { tier: 'primary', citation: 'Executive Order 14179, 90 FR 8741 (31 Jan 2025)', url: 'https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence', checked: '2026-10-01' } },
   { date: '2025-02-02', label: 'Prohibited practices & AI literacy', status: 'past', detail: '8 banned practices enforced; AI literacy obligations for providers begin.', source: { tier: 'primary', citation: 'Regulation (EU) 2024/1689 (AI Act)', provision: 'Art. 5 & Art. 113(a)', url: OJ_AI_ACT, checked: '2026-10-01' } },
@@ -878,8 +1008,10 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   { date: '2026-08-02', label: 'Article 50 transparency in force', status: 'past', detail: 'Disclosure duties for interactive AI, including voice agents, apply. Machine-readable marking applies immediately to systems placed on the market from this date. Pre-existing generative systems have until 2 Dec 2026 for the Article 50(2) marking duty.', source: { tier: 'official-guidance', citation: 'European Commission — Transparency obligations under Article 50 of the AI Act (FAQ)', provision: 'Art. 50', url: EC_ART50_FAQ, checked: '2026-10-01' } },
   { date: '2026-09-30', label: 'California: AI Transparency Act amended (SB 1000)', status: 'past', detail: 'SB 1000 amends the California AI Transparency Act \u2014 Business and Professions Code sections 22757.1 to 22757.5, adding section 22757.4.1. It carried an urgency clause, so it took effect on chaptering rather than the following January. The substance of the amendments has not been reconciled against the chaptered text.', source: { tier: 'primary', citation: 'California SB 1000 (2025\u20132026) \u2014 Chapter 861, Statutes of 2026', url: 'https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260SB1000', checked: '2026-10-17', note: 'Chaptered date, chapter number, urgency status and the list of amended sections are from the California Legislature\u2019s own bill record. What the amendments change in substance was not read.' } },
   { date: '2026-10-16', label: 'US: joint key practices for SI control incidents', status: 'past', detail: 'NIST CAISSI, NSA SISC and CISA published ten voluntary practices for incident readiness and response during super intelligence training and evaluation, spanning prepare, detect, respond, recover and report, with NIST CSF 2.0 subcategory references throughout. Voluntary guidance — it imposes no legal obligation on developers or deployers.', source: { tier: 'official-guidance', citation: 'NIST CAISSI, NSA SISC & CISA — Key Practices for Incident Readiness and Response in Super Intelligence Training and Evaluation (PP-26-4396, Ver 1.0)', url: 'https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training', checked: '2026-10-16', note: 'Publication date taken from the NIST and CISA landing pages, both of which read 16 October 2026. Title quoted as published.' } },
+  { date: "2026-10-18", label: "Pennsylvania: artificial-voice robocalls need written consent", status: 'past', detail: "Act 47 of 2026 brings artificial-voice calls into the state robocall definition, requires prior express written consent and bans deceptive synthetic messaging.", source: { tier: "primary", citation: "Pennsylvania Act 47 of 2026 (SB 992)", url: "https://www.palegis.us/WU01/LI/LI/US/HTM/2026/0/0047..HTM", checked: "2026-12-10", note: "Effective 90 days after approval on 20 Jul 2026; the date is computed, not stated." } },
   { date: '2026-11-12', label: 'US: CMS Clinical Super Intelligence Roadmap', status: 'current', detail: 'Federal policy roadmap for clinical AI, with four priorities: earn public trust, build the data foundation, establish clear rules of the road, and pay for what works. It names a possible competency-based FDA premarket approach for certain devices, real-world post-market monitoring, state sandboxes, national standards in place of a patchwork of state rules, and outcomes-based payment. It states that it does not mandate adoption and does not create a new agency. A statement of intent \u2014 it imposes no legal obligation on developers, deployers, providers or payers.', source: { tier: 'official-guidance', citation: 'Centers for Medicare & Medicaid Services \u2014 A Clinical Super Intelligence Roadmap: Better Answers, Faster Care, and Lower Costs', provision: 'The Journey Ahead (four pillars); What Will Not Be Done', url: 'https://www.cms.gov/files/document/clinical-si-roadmap.pdf', checked: '2026-11-14', note: 'Read in full (8 pages). The document carries no publication date in its text; 12 November 2026 is the creation date recorded in the PDF file, and the CMS announcement page was not read. The roadmap concerns clinical uses of AI. It does not address AI agents that contact payers or providers on a third party\u2019s behalf.' } },
   { date: '2026-12-02', label: 'Marking grace ends; new Article 5 prohibitions', status: 'upcoming', detail: 'Grace period ends for Article 50(2) marking on generative systems already on the market before 2 Aug 2026. The AI Omnibus prohibition on systems that generate non-consensual intimate imagery or child sexual abuse material also applies from this date.', source: { tier: 'official-guidance', citation: 'European Commission — Transparency obligations under Article 50 of the AI Act (FAQ)', provision: 'Art. 50(2)', url: EC_ART50_FAQ, checked: '2026-10-01', note: 'The new Art. 5 prohibition on systems generating non-consensual intimate imagery or CSAM is attributed to Regulation (EU) 2026/1744 and was reconciled against commentary, not the Official Journal text.' } },
+  { date: "2026-12-21", label: "Pennsylvania: AI disclosure in advertising takes effect", status: 'upcoming', detail: "The Artificial Intelligence Deceptive Advertising Act requires a clear disclosure when an ad uses AI-generated content, audio included, in a way that could mislead.", source: { tier: "primary", citation: "Pennsylvania Act 99 of 2026 (SB 806)", url: "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?sessind=0&actnum=99&txttype=htm&sessyr=2026", checked: "2026-12-10", note: "Effective 60 days after approval on 22 Oct 2026; the date is computed, not stated." } },
   { date: '2027-01-01', label: 'Colorado ADMT obligations applicable', status: 'upcoming', detail: 'SB 26-189 (signed 14 May 2026) repealed and re-enacted the SB 24-205 provisions before they became operative; its ADMT documentation, notice and adverse-outcome disclosure duties apply to consequential decisions made on or after this date.', source: { tier: 'primary', citation: 'Colorado Senate Bill 26-189, Automated Decision-Making Technology (signed 14 May 2026; Session Laws 2026, ch. 131)', provision: 'C.R.S. § 6-1-1702(1); applicability clause', url: 'https://leg.colorado.gov/bills/sb26-189', checked: '2026-11-14', note: 'Read in the signed act: it applies to consequential decisions made on or after 1 January 2027.' } },
   { date: "2027-01-01", label: "New York RAISE Act duties apply", status: "upcoming", detail: "Frontier AI developers must publish safety frameworks and report safety incidents under the RAISE Act as amended.", source: { tier: "primary", citation: "N.Y. S6953-B (L.2025 ch. 699, signed 19 Dec 2025); chapter amendment S8828 (L.2026 ch. 96, signed 27 Mar 2026)", url: "https://www.nysenate.gov/legislation/bills/2025/S8828", checked: "2026-12-01", note: "Chapter numbers and signing dates read on nysenate.gov; the 1 Jan 2027 start date and the thresholds come from law-firm summaries." } },
   { date: "2027-01-01", label: "Illinois AI Safety Measures Act in force", status: "upcoming", detail: "Large frontier developers must publish frontier AI frameworks and report critical safety incidents.", source: { tier: "primary", citation: "Illinois Public Act 104-0538 (SB 315); ILGA bill status (effective 1 Jan 2027)", url: "https://www.ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538", checked: "2026-12-01", note: "Penalty amounts and the incident-reporting deadline come from news reports." } },
