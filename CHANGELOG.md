@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed: AB 2713 revises the large-platform provenance duties
+- California AB 2713 (Stats. 2026 ch. 856, chaptered 30 September 2026) amends Bus. & Prof. Code §22757.3.1. Platforms may let users inspect provenance data in the interface, by a link or by download, and owe nothing for provenance data that does not meet widely adopted standards. The 1 January 2027 date is unchanged. The obligation and timeline rows now cite AB 853 as amended by AB 2713. Source: the chaptered bill on leginfo.
+
 ### Added: three AI laws with 2027 start dates
 - California AB 853 (Bus. & Prof. Code §§22757.3.1–22757.3.3). From 1 January 2027, large online platforms must show and keep provenance data on AI-generated content, and GenAI hosting platforms may not offer systems that skip the required disclosures. Duties for capture devices follow on 1 January 2028. Source: the code text on leginfo.
 - New York S9051-B / A10379-C (Gen. Bus. Law art. 48). The bill was signed by the Governor and takes effect 1 January 2027. AI companions may not offer features that are unsafe for minors unless the operator has found, by permitted age-assurance methods, that the user is an adult. Source: the bill page on nysenate.gov.
