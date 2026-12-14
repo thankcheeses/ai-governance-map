@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added: three AI laws with 2027 start dates
+- California AB 853 (Bus. & Prof. Code §§22757.3.1–22757.3.3). From 1 January 2027, large online platforms must show and keep provenance data on AI-generated content, and GenAI hosting platforms may not offer systems that skip the required disclosures. Duties for capture devices follow on 1 January 2028. Source: the code text on leginfo.
+- New York S9051-B / A10379-C (Gen. Bus. Law art. 48). The bill was signed by the Governor and takes effect 1 January 2027. AI companions may not offer features that are unsafe for minors unless the operator has found, by permitted age-assurance methods, that the user is an adult. Source: the bill page on nysenate.gov.
+- California SB 1119, Adam's Law (Stats. 2026 ch. 190, Bus. & Prof. Code §§21810–21818). From 1 July 2027 it requires age assurance, child-safety risk assessments, parent-only default limits, crisis protocols and AI disclosures for child users. Independent audits are due by 2029. Source: the chaptered bill on leginfo.
+- The SB 243 summary now notes that SB 1119 replaces its known-minor duties.
+
 ### Researched: AI voice agents, and AI in health-insurance decisions
 - Seven laws whose text reaches AI voices on calls, each read on the legislature's own site unless its note says otherwise:
   - California AB 2905 (Pub. Util. Code §2874, from 1 January 2025): the live opener of an automated dialing call must say if the message uses an AI voice.
