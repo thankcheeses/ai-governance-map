@@ -73,6 +73,7 @@ export default function SiteFooter({ open, onToggle, columns, quickLinks }: Site
                 A local-only reference for AI obligations, controls and risk across the frameworks that bind
                 them. Your assessment data never leaves this browser.
               </p>
+              <a href={`${import.meta.env.BASE_URL}2027-us-ai-regulatory-watch.html`} target="_blank" rel="noreferrer noopener" className="inline-block mt-3 text-xs text-emerald-200 hover:text-white underline underline-offset-4">2027 U.S. AI regulatory watch ↗</a>
               <div className="flex items-center gap-2 mt-3">
                 <a
                   href="https://github.com/thankcheeses/ai-governance-map"
