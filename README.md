@@ -246,3 +246,10 @@ is referenced here as an open proposal; see
 [nhid-clinical.org](https://nhid-clinical.org) and
 [github.com/NHID-Clinical](https://github.com/NHID-Clinical). Framework names and control
 identifiers belong to their respective standards bodies.
+
+
+## California AI governance update — January 1, 2027
+
+A dated research note covers SB 53, SB 243, AB 489, AB 621, AB 2013, SB 813, AB 1405, AB 1609 and the child-safety / social-platform landscape. It distinguishes enacted duties from implementation deadlines and litigation-sensitive provisions; it does not silently change the map's verified jurisdiction register.
+
+[Read the California AI governance update](docs/california-ai-governance-2027.md).
