@@ -253,3 +253,8 @@ identifiers belong to their respective standards bodies.
 A dated research note covers SB 53, SB 243, AB 489, AB 621, AB 2013, SB 813, AB 1405, AB 1609 and the child-safety / social-platform landscape. It distinguishes enacted duties from implementation deadlines and litigation-sensitive provisions; it does not silently change the map's verified jurisdiction register.
 
 [Read the California AI governance update](docs/california-ai-governance-2027.md).
+
+
+## 2027 regulatory updates
+
+[U.S. AI Regulatory Watch (2027) — jurisdiction-specific laws, effective dates and implementation boundaries.](https://thankcheeses.github.io/ai-governance-map/2027-us-ai-regulatory-watch.html)
